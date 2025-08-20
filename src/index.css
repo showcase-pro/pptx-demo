@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-700;
+  }
+  body {
+    @apply antialiased bg-dark-950 text-white;
+  }
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 cursor-pointer transform hover:scale-105 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 shadow-lg hover:shadow-glow;
+  }
+  
+  .btn-secondary {
+    @apply bg-dark-800/50 backdrop-blur-sm text-gray-200 hover:bg-dark-700/50 border border-dark-600;
+  }
+  
+  .btn-success {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-600 hover:to-accent-700 shadow-lg hover:shadow-green-500/25;
+  }
+  
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700;
+  }
+  
+  .slide-card {
+    @apply bg-dark-800/30 backdrop-blur-md rounded-xl p-4 transition-all duration-300 hover:bg-dark-700/40 cursor-pointer border border-dark-700/50 hover:border-primary-500/50;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  
+  .slide-card-active {
+    @apply ring-2 ring-primary-500 bg-primary-500/10 border-primary-500;
+  }
+  
+  .glass-panel {
+    @apply bg-dark-800/20 backdrop-blur-xl rounded-2xl border border-dark-700/50 shadow-2xl;
+  }
+  
+  .input-modern {
+    @apply w-full px-4 py-3 bg-dark-800/50 backdrop-blur-sm border border-dark-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 text-white placeholder-gray-400;
+  }
+  
+  .label-modern {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-900 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-500/50 rounded-full hover:bg-primary-500/70 transition-colors;
+}
+
+::-webkit-scrollbar-thumb:active {
+  @apply bg-primary-500;
+}
+
+/* Slide preview styles */
+.slide-preview {
+  aspect-ratio: 16/9;
+  @apply bg-white rounded-2xl shadow-2xl relative;
+  overflow: hidden;
+}
+
+.slide-preview::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent pointer-events-none;
+}
+
+.slide-content {
+  @apply p-8 h-full flex flex-col relative z-10;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+}
+
+/* Neon glow effect */
+.neon-glow {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+}
+
+/* Modern card hover effect */
+.card-hover {
+  @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-glow;
+}
+
+/* Animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
